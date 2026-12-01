@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Illustration of an older woman with short gray hair, glasses and a rose">
+  <rect width="320" height="320" fill="#e6dcf2"/>
+  <path d="M75 330c0-70 38-100 85-100s85 30 85 100z" fill="#6c4a9e"/>
+  <rect x="142" y="192" width="36" height="40" fill="#e8b996"/>
+  <ellipse cx="160" cy="150" rx="54" ry="62" fill="#f1c7a5"/>
+  <path d="M100 145c-8-55 25-85 60-85s70 30 60 85c-8-25-25-42-60-45-35 3-52 20-60 45z" fill="#c9c9c9"/>
+  <g fill="none" stroke="#1a1a1a" stroke-width="5">
+    <circle cx="138" cy="152" r="16"/><circle cx="182" cy="152" r="16"/><path d="M154 152h12"/>
+  </g>
+  <circle cx="138" cy="152" r="5" fill="#1a1a1a"/>
+  <circle cx="182" cy="152" r="5" fill="#1a1a1a"/>
+  <path d="M140 184c12 12 28 12 40 0" stroke="#8a3b3b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M120 140c4-4 10-4 14 0M186 140c4-4 10-4 14 0" stroke="#9a9a9a" stroke-width="3" fill="none"/>
+  <circle cx="225" cy="270" r="20" fill="#c62f45"/>
+  <path d="M215 268c6-10 14-10 20 0M218 276c4 6 10 6 14 0" stroke="#7d1426" stroke-width="3" fill="none"/>
+  <path d="M225 290l-6 30" stroke="#2e7d32" stroke-width="6"/>
+</svg>

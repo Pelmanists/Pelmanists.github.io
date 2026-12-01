@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helper</title>
+  <meta name="description" content="Helper: a talking assistant for pill reminders, a family memory game and phone help.">
+  <meta name="theme-color" content="#0b4a80">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Helper">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#composer">Skip to talking with Helper</a>
+
+  <header class="topbar">
+    <button id="home-btn" class="big-btn home" type="button" aria-label="Home: go back to the start">
+      <span aria-hidden="true">🏠</span> Home
+    </button>
+    <h1 class="brand">Helper</h1>
+    <button id="settings-toggle" class="setting-btn settings-toggle" type="button"
+            aria-expanded="false" aria-controls="settings">
+      <span aria-hidden="true">⚙️</span> Settings
+    </button>
+    <div id="settings" class="settings" role="group" aria-label="Display and sound settings">
+      <button id="text-size-btn" class="setting-btn" type="button">
+        <span aria-hidden="true">A+</span> Bigger text
+      </button>
+      <button id="text-smaller-btn" class="setting-btn" type="button">
+        <span aria-hidden="true">A−</span> Smaller text
+      </button>
+      <button id="contrast-btn" class="setting-btn" type="button" aria-pressed="false">
+        <span aria-hidden="true">◐</span> High contrast
+      </button>
+      <button id="speak-btn" class="setting-btn" type="button" aria-pressed="true">
+        <span aria-hidden="true">🔊</span> Read aloud
+      </button>
+      <button id="handsfree-btn" class="setting-btn" type="button" aria-pressed="false"
+              title="After Helper asks a question, the microphone turns on by itself">
+        <span aria-hidden="true">🎙️</span> Hands-free
+      </button>
+    </div>
+  </header>
+
+  <main class="chat" id="main">
+    <ol id="log" class="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with Helper"></ol>
+    <p id="typing" class="typing" role="status" hidden>Helper is thinking…</p>
+  </main>
+
+  <section class="extras" aria-label="More ways to talk to Helper">
+    <form id="type-form" class="type-form" autocomplete="off">
+      <label for="type-input" class="type-label">Or type here:</label>
+      <div class="type-row">
+        <input id="type-input" type="text" inputmode="text" placeholder="For example: set a pill reminder">
+        <button id="send-btn" class="big-btn" type="submit">Send</button>
+      </div>
+    </form>
+    <p id="voice-note" class="voice-note" hidden>
+      Talking is not available in this browser. Please use Chrome, Edge or Safari to talk, or tap the buttons and type.
+    </p>
+
+    <details class="demo-tools">
+      <summary>Demo tools (for testers)</summary>
+      <div class="demo-row">
+        <button id="pilltime-btn" class="setting-btn" type="button">⏰ Simulate pill time</button>
+        <button id="newuser-btn" class="setting-btn" type="button">👤 Start as a new user</button>
+      </div>
+    </details>
+  </section>
+
+  <!-- Only the microphone row stays pinned, so the conversation keeps most of the screen. -->
+  <section id="composer" class="composer" aria-label="Talk to Helper">
+    <p id="heard" class="heard" aria-live="assertive" hidden></p>
+    <div class="composer-row">
+      <button id="mic-btn" class="mic-btn" type="button" aria-pressed="false">
+        <span class="mic-icon" aria-hidden="true">🎤</span>
+        <span id="mic-label">Tap to talk</span>
+      </button>
+      <button id="repeat-btn" class="big-btn secondary" type="button">
+        <span aria-hidden="true">🔁</span> Repeat
+      </button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

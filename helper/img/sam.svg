@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Illustration of an older bald man with a white beard holding a newspaper">
+  <rect width="320" height="320" fill="#f3e3b3"/>
+  <path d="M70 330c0-72 40-102 90-102s90 30 90 102z" fill="#5b6b7a"/>
+  <rect x="142" y="190" width="36" height="40" fill="#b07b55"/>
+  <ellipse cx="160" cy="145" rx="56" ry="64" fill="#c48a60"/>
+  <path d="M104 125c-6 20-4 40 2 50M216 125c6 20 4 40-2 50" stroke="#e8e8e8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M112 165c5 50 30 70 48 70s43-20 48-70c-15 12-30 16-48 16s-33-4-48-16z" fill="#efefef"/>
+  <path d="M140 172c12 8 28 8 40 0" stroke="#6b3b2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="140" cy="140" r="6" fill="#1a1a1a"/>
+  <circle cx="180" cy="140" r="6" fill="#1a1a1a"/>
+  <path d="M126 124h26M168 124h26" stroke="#e8e8e8" stroke-width="7" stroke-linecap="round"/>
+  <rect x="190" y="245" width="90" height="62" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="3" transform="rotate(-8 235 276)"/>
+  <path d="M200 262h60M200 276h70M200 290h50" stroke="#555" stroke-width="5" transform="rotate(-8 235 276)"/>
+</svg>

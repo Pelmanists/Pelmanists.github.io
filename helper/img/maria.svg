@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Illustration of a smiling woman with long dark hair">
+  <rect width="320" height="320" fill="#f6d8c8"/>
+  <path d="M70 330c0-70 40-105 90-105s90 35 90 105z" fill="#2f6f73"/>
+  <path d="M85 175c-10-80 20-125 75-125s85 45 75 125c-10 40-20 60-30 70H115c-10-10-25-30-30-70z" fill="#3b2418"/>
+  <rect x="140" y="190" width="40" height="40" fill="#c98f6d"/>
+  <ellipse cx="160" cy="150" rx="55" ry="65" fill="#d9a07c"/>
+  <path d="M105 130c10-45 40-60 70-55 25 5 40 25 40 55-30-5-65-15-80-40-5 20-15 32-30 40z" fill="#3b2418"/>
+  <circle cx="140" cy="150" r="6" fill="#1a1a1a"/>
+  <circle cx="180" cy="150" r="6" fill="#1a1a1a"/>
+  <path d="M138 180c12 14 32 14 44 0" stroke="#7a2e2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="108" cy="168" r="6" fill="#e3b341"/>
+  <circle cx="212" cy="168" r="6" fill="#e3b341"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Illustration of a young boy with curly hair in a soccer shirt">
+  <rect width="320" height="320" fill="#cfe8d4"/>
+  <path d="M80 330c0-65 35-95 80-95s80 30 80 95z" fill="#c0392b"/>
+  <path d="M140 235l20 25 20-25" fill="#ffffff"/>
+  <rect x="143" y="195" width="34" height="40" fill="#8d5a3b"/>
+  <ellipse cx="160" cy="155" rx="52" ry="58" fill="#a86b47"/>
+  <g fill="#1f140e">
+    <circle cx="118" cy="110" r="20"/><circle cx="142" cy="96" r="22"/><circle cx="170" cy="94" r="22"/>
+    <circle cx="198" cy="106" r="20"/><circle cx="210" cy="128" r="14"/><circle cx="110" cy="130" r="14"/>
+  </g>
+  <ellipse cx="108" cy="158" rx="9" ry="13" fill="#a86b47"/>
+  <ellipse cx="212" cy="158" rx="9" ry="13" fill="#a86b47"/>
+  <circle cx="142" cy="155" r="6" fill="#1a1a1a"/>
+  <circle cx="178" cy="155" r="6" fill="#1a1a1a"/>
+  <path d="M136 182c14 18 34 18 48 0z" fill="#ffffff" stroke="#5a1e1e" stroke-width="4" stroke-linejoin="round"/>
+</svg>
