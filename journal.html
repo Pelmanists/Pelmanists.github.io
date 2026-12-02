@@ -36,6 +36,29 @@
     <!-- To add a week: copy one <li class="entry"> block, paste it at the TOP of the list, and edit. -->
     <ol class="timeline" reversed>
       <li class="entry">
+        <time class="date" datetime="2026-12-03">Weeks 10 to 11, Nov 23 to Dec 3</time>
+        <h2>GP4: deploying and testing Helper</h2>
+        <p>We put Helper online so anyone can try it at <a href="helper/">pelmanists.github.io/helper</a>, ran a usability pilot on the live system, and wrote up the project as a technical report, a usability poster, and a slide presentation. Full write-up on the <a href="gp4.html">GP4 page</a>.</p>
+        <h3>What we did</h3>
+        <ul>
+          <li>Deployed Helper publicly: the browser interface on GitHub Pages and the Rasa and nginx containers on a Google Cloud server over HTTPS</li>
+          <li>Improved the interface with text-size buttons, a settings toggle for small screens, a header that stays in view, and a clearer startup message</li>
+          <li>Ran a usability pilot with four older-adult participants (five 15-minute sessions each, seven tasks) and fixed problems we found</li>
+          <li>Wrote a two-page technical report, made a usability poster and a slide presentation, and updated the README</li>
+        </ul>
+        <h3>What we learned</h3>
+        <ul>
+          <li>Tapping is the most dependable way to use Helper: taps worked 96% of the time and speech 79%, and most voice failures happened at the microphone, before Helper saw the words.</li>
+          <li>Trying again was the instinctive repair and fixed 68% of errors, so Home and repeat need to stay simple and always visible.</li>
+          <li>Everyday phrases can collide: “call my family” and “no, I'm done” each matched two different features.</li>
+          <li>Repeat-backs caught most wrong reminders, but 9 AM and 9 PM are easy to confuse by ear.</li>
+        </ul>
+        <h3>Next steps</h3>
+        <ul>
+          <li>Test with more older adults, add real caregiver notifications, and fix the phrases that collide and the time parser</li>
+        </ul>
+      </li>
+      <li class="entry">
         <time class="date" datetime="2026-11-18">Weeks 5 to 9, Oct 19 to Nov 20</time>
         <h2>GP3: building Helper</h2>
         <p>We turned our GP2 paper workflow into Helper, a working conversational assistant for adults over 70. Helper reminds people to take their pills and shows a simulated caregiver alert when a dose is missed. It also plays a memory game with sample family photos and walks people through phone tasks one step at a time. Once a free Rasa licence is added to <code>.env</code>, it starts in Docker with one script. Full write-up on the <a href="gp3.html">GP3 page</a>.</p>

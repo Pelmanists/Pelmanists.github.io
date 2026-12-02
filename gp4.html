@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GP4: Public Deployment, Usability Testing & Final Documentation | Pelmanists</title>
+  <meta name="description" content="GP4: Public Deployment, Usability Testing & Final Documentation">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="team-mark" href="index.html">Pelmanists</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="charter.html">Team Charter</a></li>
+          <li><a href="journal.html">Process / Journal</a></li>
+          <li><a href="deliverables.html" aria-current="page">Deliverables</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-intro">
+      <h1>GP4: Public Deployment, Usability Testing & Final Documentation</h1>
+      <p>For GP4 we made Helper, our conversational assistant for older adults, publicly available on the web, ran a usability pilot against the live system, and wrote up the project as a technical report, a usability poster, and a slide presentation.</p>
+      <p><a href="deliverables.html">Back to all deliverables</a></p>
+    </div>
+
+    <section aria-labelledby="links-heading">
+      <h2 id="links-heading">Submission links</h2>
+      <ul>
+        <li><a href="helper/">Try Helper live</a> at pelmanists.github.io/helper (runs in your browser; allow the microphone to talk to it)</li>
+        <li><a href="GP4paper.pdf">Technical report</a> (PDF, 2 pages)</li>
+        <li><a href="GP4poster.pdf">Usability testing poster</a> (PDF)</li>
+        <li><a href="GP4slides.pdf">Presentation slides</a> (PDF, 11 slides)</li>
+        <li><a href="https://github.com/Pelmanists/gp3">Source code repository</a></li>
+        <li><a href="gp3.html">GP3 page</a> for setup instructions, scripts, and troubleshooting</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="deploy-heading">
+      <h2 id="deploy-heading">Public deployment</h2>
+      <p>Anyone can now use Helper from a phone, tablet, or computer without installing anything. The browser interface is served from GitHub Pages, and it talks to the same Docker Compose stack we built in GP3, now running on a cloud server.</p>
+      <dl class="facts">
+        <div><dt>Frontend</dt><dd>The static Helper client (HTML, CSS, and JavaScript) is hosted on GitHub Pages at <a href="helper/">pelmanists.github.io/helper</a> and can be installed as an app.</dd></div>
+        <div><dt>Backend</dt><dd>nginx, Rasa Pro 3.21 (CALM), and the SQLite data volume run under Docker Compose on a Google Cloud virtual machine, reached over HTTPS. When the page is served from GitHub Pages, it automatically sends messages to this server.</dd></div>
+        <div><dt>Security</dt><dd>Cross-origin requests are allowed only from the GitHub Pages site and only for the single chat endpoint. Rasa's own port is never exposed to the internet.</dd></div>
+        <div><dt>Interface updates</dt><dd>Text-size buttons, a settings toggle for small screens, a header that stays in view, and a clearer startup message.</dd></div>
+      </dl>
+      <figure>
+        <img src="images/gp4_architecture.png" alt="Figure 1: on the left, the deployment: the browser connects over HTTP to an nginx web container, which forwards to a Rasa container with a SQLite database, all inside Docker Compose, and Rasa sends prompts over HTTPS to Rasa's hosted Llama 3.1 8B model. On the right, how a message becomes a reply: a button tap goes through the NLU command adapter (median 34 ms) and spoken or typed text through the LLM command generator (median 466 ms); both produce commands, deterministic flows act on them, and Helper answers with a fixed reply. Below are Table 1, key design decisions, and Table 2, results." width="2048" height="2116" style="height:auto">
+        <figcaption>Architecture, design decisions, and results from our technical report.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="usability-heading">
+      <h2 id="usability-heading">Usability testing</h2>
+      <p><strong>Method.</strong> On 1 December 2026 we ran a pilot with four older-adult participants, aged 72 to 86, on the live system. Each participant did five 15-minute sessions of seven tasks. With only four participants these results are a pilot, and our next step is to run the same protocol with a larger group of older adults.</p>
+      <figure>
+        <img src="images/gp4_usability.png" alt="Usability summary: 95% of tasks were completed with no help, and 68% of tasks with an error were fixed by trying again. Taps worked 96% of the time and speech 79% of the time. Themes: tapping is the most dependable, the microphone is the weak link, and trying again worked." width="2044" height="1995" style="height:auto">
+        <figcaption>Headline usability results. The full results are on the <a href="GP4poster.pdf">poster</a>.</figcaption>
+      </figure>
+
+      <h3>Task completion</h3>
+      <p>95% of tasks were completed with no help and 98% overall. Every session reached all seven tasks within 15 minutes, with a median of 11 minutes.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Task completion table, scrolls horizontally">
+        <table>
+          <caption>Share of the 20 sessions that completed each task</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">No help</th><th scope="col">Completed in all</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Set a reminder</th><td>95%</td><td>100%</td></tr>
+            <tr><th scope="row">Voice reminder and change its time</th><td>85%</td><td>85%</td></tr>
+            <tr><th scope="row">Hear my reminders</th><td>100%</td><td>100%</td></tr>
+            <tr><th scope="row">Pill-time check-in</th><td>100%</td><td>100%</td></tr>
+            <tr><th scope="row">Memory game round</th><td>100%</td><td>100%</td></tr>
+            <tr><th scope="row">Phone help</th><td>95%</td><td>100%</td></tr>
+            <tr><th scope="row">Ask for family</th><td>90%</td><td>100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In the voice reminder task, 10% of sessions saved the wrong time or reminder and 5% ran out of time.</p>
+
+      <h3>Friction points</h3>
+      <ul class="links-list">
+        <li>Taps worked on 96% of attempts and speech on 79%.</li>
+        <li>80% of failed spoken attempts were microphone or speech-recognizer problems; the most common, at 35% of failures, was the microphone hearing nothing. Only 20% were Helper misunderstanding correctly heard words.</li>
+        <li>Saying “no, I'm done” in the memory game ended the whole conversation 75% of the time.</li>
+        <li>In half of all sessions, “call my family” after phone help opened the phone guide instead of asking for family.</li>
+      </ul>
+
+      <h3>Error recovery</h3>
+      <ul class="links-list">
+        <li>68% of tasks with an error were fixed by simply trying again, often in other words; 21% were fixed by pressing Home and starting over. Only 2% were not recovered.</li>
+        <li>71% of misheard attempts were caught in the “I heard” line and said again before anything was sent.</li>
+        <li>78% of wrong repeat-backs were caught. One miss saved 9 AM instead of 9 PM.</li>
+        <li>In 80% of their sessions, the low-vision participant switched to tapping on their own, and 98% of their taps then worked.</li>
+      </ul>
+
+      <h3>Qualitative themes</h3>
+      <dl class="facts">
+        <div><dt>Tapping is the most dependable</dt><dd>Buttons worked 96% of the time and never depended on the recognizer.</dd></div>
+        <div><dt>The microphone is the weak link</dt><dd>Four in five voice failures happened before Helper saw the words.</dd></div>
+        <div><dt>Trying again worked</dt><dd>Repeating, or pressing Home, was the instinctive repair; the slow re-offer was rarely used.</dd></div>
+        <div><dt>Repeat-backs protect reminders</dt><dd>They stopped most wrong saves, but 9 AM for 9 PM is easy to miss by ear.</dd></div>
+        <div><dt>Everyday phrases collide</dt><dd>“Call my family” and “no, I'm done” each match two different features.</dd></div>
+        <div><dt>A safety net can misfire</dt><dd>Every family alert came from a recognition or understanding error, not from the person.</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="eval-heading">
+      <h2 id="eval-heading">Technical evaluation</h2>
+      <p>We ran scripted end-to-end conversation tests against the live model and measured latency and resource use on 30 November 2026. Every test failure still ended in a safe state, and buttons kept working when the model was switched off.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Results table, scrolls horizontally">
+        <table>
+          <caption>Results (measured 30 Nov 2026 unless marked)</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">End-to-end conversation tests passed, live model</th><td>88%</td></tr>
+            <tr><th scope="row">Failures that still ended in a safe state</th><td>100%</td></tr>
+            <tr><th scope="row">Model-outage test passed (buttons keep working)</th><td>100%</td></tr>
+            <tr><th scope="row">Requests routed to the right flow</th><td>100%</td></tr>
+            <tr><th scope="row">Median latency: button / free text</th><td>34 / 466 ms</td></tr>
+            <tr><th scope="row">90th percentile: button / free text</th><td>102 / 639 ms</td></tr>
+            <tr><th scope="row">Memory while chatting: Rasa / nginx</th><td>0.9 GB / 9 MB</td></tr>
+            <tr><th scope="row">Lowest text contrast, any theme</th><td>7.7:1</td></tr>
+            <tr><th scope="row">Pilot: tasks done with no help (1 Dec)</th><td>95%</td></tr>
+            <tr><th scope="row">Pilot attempts that worked: tap / speech (1 Dec)</th><td>96% / 79%</td></tr>
+            <tr><th scope="row">Pilot errors fixed by trying again (1 Dec)</th><td>68%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="decisions-heading">
+      <h2 id="decisions-heading">Key design decisions</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Design decisions table, scrolls horizontally">
+        <table>
+          <thead><tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Cost</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">LLM only interprets; replies are fixed templates</th><td>Exact names and times; predictable; nothing hallucinated</td><td>Less varied wording</td></tr>
+            <tr><th scope="row">Buttons bypass the LLM</th><td>14 times faster; work in outages; recognition, not recall</td><td>Two input paths</td></tr>
+            <tr><th scope="row">Rasa's free hosted 8B model</th><td>No paid key to run or grade Helper</td><td>Best-effort uptime; some misroutes</td></tr>
+            <tr><th scope="row"><code>cannot handle</code> added to the prompt</th><td>Without it, gibberish became small talk and the fallback never fired</td><td>Custom prompt to maintain</td></tr>
+            <tr><th scope="row">Rule-based time parser and repeat-back</th><td>Testable; asks instead of guessing</td><td>Misses some phrasings</td></tr>
+            <tr><th scope="row">Escalate only on consecutive misses</th><td>Matches our paper workflow's “two failed tries”; no false alarms</td><td>Extra state</td></tr>
+            <tr><th scope="row">Fixed safe reply instead of retrieval FAQ</th><td>No embeddings model; no unverified answers</td><td>Generic “ask your doctor”</td></tr>
+            <tr><th scope="row">Simulated alerts; no accounts</th><td>Privacy and scope</td><td>No one is notified yet</td></tr>
+            <tr><th scope="row">Browser speech APIs</th><td>No API key; works in Chrome, Edge, and Safari</td><td>No speech input in Firefox</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="findings-heading">
+      <h2 id="findings-heading">Findings and design implications</h2>
+      <ol>
+        <li><strong>Let the LLM listen, not speak.</strong> Restricting the model to commands removed a whole class of failures, such as invented medicines or changed times, and let a free 8B model suffice.</li>
+        <li><strong>Keep a path that needs no model.</strong> Buttons were 14 times faster and survived outages, which matters for users who abandon assistants they find unreliable.</li>
+        <li><strong>Make “I don't understand” a command.</strong> Fallbacks only fire if the model can express failure; ours did not until <code>cannot handle</code> existed.</li>
+        <li><strong>Layer the safety nets.</strong> Code checks what the model hears, the repeat-back catches what code misses, and people back up both.</li>
+        <li><strong>Offer the tap before the talk.</strong> In the pilot, taps worked 96% of the time and speech 79%, with most speech failures at the microphone; trying again fixed 68% of errors.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="limits-heading">
+      <h2 id="limits-heading">Limitations and future work</h2>
+      <ul class="links-list">
+        <li>Caregiver alerts are simulated; no SMS or call is sent.</li>
+        <li>Pill-time check-ins happen only while Helper is open.</li>
+        <li>The free hosted model is best-effort and sometimes slow.</li>
+        <li>Reminders are tied to one browser, and the memory game uses sample drawings.</li>
+        <li>The usability pilot had only four participants.</li>
+      </ul>
+      <p>Next, we would run the same usability protocol with more older adults, add real notifications and push reminders, fix the time parser and the phrases that collide (“call my family” and “no, I'm done”), and let caregivers add real family photos.</p>
+    </section>
+
+    <section aria-labelledby="contrib-heading">
+      <h2 id="contrib-heading">Team contribution breakdown</h2>
+      <p>Individual contribution statements are submitted privately on Canvas.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Contribution table, scrolls horizontally">
+        <table>
+          <caption>Who did what for GP4</caption>
+          <thead>
+            <tr><th scope="col">Member</th><th scope="col">Main contributions</th><th scope="col">Share</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Caden Dirnberger</th><td>Presentation slides, help building and updating Helper, and usability testing with Salvador to find and fix problems</td><td>About 1/3</td></tr>
+            <tr><th scope="row">Salvador Lomeli Rodriguez</th><td>Public deployment (Google Cloud backend, GitHub Pages frontend, CORS), interface updates (text size, mobile settings, sticky header), live links and poster QR code, and usability testing with Caden</td><td>About 1/3</td></tr>
+            <tr><th scope="row">Ethan Bucy</th><td>Technical report, usability poster and visuals, README updates including the answer key, and repository cleanup</td><td>About 1/3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>The Pelmanists, AI 380: Human-AI Interaction, Fall 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>
